@@ -18,10 +18,11 @@
   /* 首屏：全屏背景图 + 头像 + 名字 + 玻璃按钮 */
   .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;color:#fff;padding:48px 20px;position:relative;
-    background:
-      linear-gradient(rgba(20,14,10,.45),rgba(20,14,10,.55)),
-      url('bg.jpg?v=2') center/cover no-repeat,
-      linear-gradient(160deg,#3a2c33,#6b4250 55%,#a05a4e)}
+    background-color:#3a2c33;
+    background-image:linear-gradient(rgba(20,14,10,.45),rgba(20,14,10,.55)),url('bg.jpg?v=3');
+    background-position:center,center;
+    background-size:cover,cover;
+    background-repeat:no-repeat,no-repeat}
   .avatar{width:132px;height:132px;border-radius:50%;object-fit:cover;
     border:3px solid rgba(255,255,255,.85);box-shadow:0 10px 34px rgba(0,0,0,.45);
     background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:56px}
