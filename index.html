@@ -75,8 +75,9 @@
     max-height:92svh;overflow:auto;text-align:center;position:relative}
   .sheet h3{font-size:20px;letter-spacing:.2em;margin-bottom:18px}
   .qrs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .qrs figure img{width:100%;aspect-ratio:1044/1839;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
-  .qrs figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+  .qrs figure{background:#fff;border-radius:16px;padding:16px 16px 12px;border:1px solid var(--line)}
+  .qrs figure img{width:100%;aspect-ratio:1/1;object-fit:contain;display:block}
+  .qrs figcaption{margin-top:12px;font-size:15px;color:#44403a;font-weight:600;letter-spacing:.05em}
   .sheet .close{position:absolute;top:12px;right:16px;border:0;background:none;
     font-size:24px;cursor:pointer;color:var(--muted);line-height:1}
   .sheet .mail{display:inline-block;margin-top:18px;color:var(--accent);font-size:14px}
@@ -111,8 +112,8 @@
     <button class="close" id="contactClose" aria-label="关闭">×</button>
     <h3>社交账号</h3>
     <div class="qrs">
-      <figure><img src="wechat.jpg?v=2" alt="微信二维码"><figcaption>微信 · Kirito</figcaption></figure>
-      <figure><img src="qq.jpg" alt="QQ二维码"><figcaption>QQ · 77523085</figcaption></figure>
+      <figure><img src="qr-wechat.jpg" alt="微信二维码"><figcaption>微信 · Kirito</figcaption></figure>
+      <figure><img src="qr-qq.jpg" alt="QQ二维码"><figcaption>QQ · 77523085</figcaption></figure>
     </div>
   </div>
 </div>
