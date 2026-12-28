@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>二月七 · 杂七杂八的小事</title>
+<meta name="description" content="二月七的个人博客，记录杂七杂八的小事。">
+<style>
+  :root{
+    --bg:#faf7f2; --card:#ffffff; --ink:#2b2620; --muted:#8a7f72;
+    --accent:#c96f4a; --line:#ece4d8; --tag:#f3ead9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#171512; --card:#211d18; --ink:#ece5da; --muted:#a39684;
+      --accent:#e08a5f; --line:#322b23; --tag:#2c251c; }
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:680px;margin:0 auto;padding:0 20px 80px}
+  header{padding:72px 0 40px;text-align:center}
+  .moon{font-size:40px;line-height:1}
+  h1{font-size:40px;letter-spacing:.35em;text-indent:.35em;margin:18px 0 8px;font-weight:700}
+  .sub{color:var(--muted);font-size:15px;letter-spacing:.2em}
+  .rule{width:44px;height:3px;background:var(--accent);border-radius:2px;margin:28px auto 0}
+  nav{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:36px 0 8px}
+  nav button{border:1px solid var(--line);background:var(--card);color:var(--muted);
+    padding:6px 16px;border-radius:999px;font-size:14px;cursor:pointer;font-family:inherit}
+  nav button.on{color:#fff;background:var(--accent);border-color:var(--accent)}
+  .search{width:100%;margin:18px 0 6px;padding:11px 16px;border:1px solid var(--line);
+    border-radius:12px;background:var(--card);color:var(--ink);font-size:15px;font-family:inherit;outline:none}
+  .search:focus{border-color:var(--accent)}
+  article{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:28px 30px;margin-top:22px}
+  .meta{color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .tag{background:var(--tag);color:var(--accent);padding:1px 10px;border-radius:999px;font-size:12px}
+  article h2{font-size:23px;margin:10px 0 12px;line-height:1.4}
+  article .body p{margin:0 0 14px;font-size:16px}
+  article .body p:last-child{margin-bottom:0}
+  .empty{text-align:center;color:var(--muted);padding:60px 0;font-size:15px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:56px 0 0;letter-spacing:.15em}
+  @media (max-width:520px){ h1{font-size:32px} article{padding:22px 20px} header{padding-top:52px} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="moon">🌙</div>
+    <h1>二月七</h1>
+    <div class="sub">杂七杂八的小事</div>
+    <div class="rule"></div>
+  </header>
+  <nav id="cats"></nav>
+  <input class="search" id="q" type="search" placeholder="搜一搜写过的小事…">
+  <main id="list"></main>
+  <footer>二月七 · 慢慢写，慢慢记</footer>
+</div>
+<script>
+// 文章写在这里，新的加在最前面。body 里用空行分段。
+const POSTS = [
+  {
+    title: "开张啦",
+    date: "2026-12-29",
+    cat: "小事",
+    body: `这是「二月七」的第一篇。
+
+以后杂七杂八的小事都记在这里，不用多正式，想到什么写什么。`
+  }
+];
+
+const list = document.getElementById('list');
+const catsEl = document.getElementById('cats');
+const qEl = document.getElementById('q');
+let curCat = '全部';
+
+const cats = ['全部', ...new Set(POSTS.map(p => p.cat))];
+catsEl.innerHTML = cats.map(c =>
+  `<button data-c="${c}" class="${c===curCat?'on':''}">${c}</button>`).join('');
+catsEl.addEventListener('click', e => {
+  if (e.target.tagName !== 'BUTTON') return;
+  curCat = e.target.dataset.c;
+  [...catsEl.children].forEach(b => b.classList.toggle('on', b.dataset.c === curCat));
+  render();
+});
+qEl.addEventListener('input', render);
+
+function esc(s){return s.replace(/[&<>"]/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]))}
+function render(){
+  const q = qEl.value.trim();
+  const posts = POSTS.filter(p =>
+    (curCat === '全部' || p.cat === curCat) &&
+    (!q || p.title.includes(q) || p.body.includes(q)));
+  list.innerHTML = posts.length ? posts.map(p => `
+    <article>
+      <div class="meta"><span>${p.date}</span><span class="tag">${esc(p.cat)}</span></div>
+      <h2>${esc(p.title)}</h2>
+      <div class="body">${p.body.split(/\n\s*\n/).map(t => `<p>${esc(t).replace(/\n/g,'<br>')}</p>`).join('')}</div>
+    </article>`).join('')
+    : '<div class="empty">这里还空着，慢慢来。</div>';
+}
+render();
+</script>
+</body>
+</html>
