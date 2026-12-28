@@ -19,7 +19,7 @@
   .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;color:#fff;padding:48px 20px;position:relative;
     background-color:#3a2c33;
-    background-image:linear-gradient(rgba(20,14,10,.45),rgba(20,14,10,.55)),url('bg.jpg?v=3');
+    background-image:linear-gradient(rgba(20,14,10,.22),rgba(20,14,10,.38)),url('bg.jpg?v=3');
     background-position:center,center;
     background-size:cover,cover;
     background-repeat:no-repeat,no-repeat}
@@ -75,7 +75,7 @@
     max-height:92svh;overflow:auto;text-align:center;position:relative}
   .sheet h3{font-size:20px;letter-spacing:.2em;margin-bottom:18px}
   .qrs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-  .qrs figure img{width:100%;border-radius:12px;border:1px solid var(--line)}
+  .qrs figure img{width:100%;aspect-ratio:1044/1839;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
   .qrs figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
   .sheet .close{position:absolute;top:12px;right:16px;border:0;background:none;
     font-size:24px;cursor:pointer;color:var(--muted);line-height:1}
@@ -111,7 +111,7 @@
     <button class="close" id="contactClose" aria-label="关闭">×</button>
     <h3>社交账号</h3>
     <div class="qrs">
-      <figure><img src="wechat.jpg" alt="微信二维码"><figcaption>微信 · Kirito</figcaption></figure>
+      <figure><img src="wechat.jpg?v=2" alt="微信二维码"><figcaption>微信 · Kirito</figcaption></figure>
       <figure><img src="qq.jpg" alt="QQ二维码"><figcaption>QQ · 77523085</figcaption></figure>
     </div>
   </div>
