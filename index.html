@@ -137,6 +137,32 @@
 // 文章写在这里，新的加在最前面。body 里用空行分段。
 const POSTS = [
   {
+    title: "KiritoCore Starburst v3 构建记录",
+    date: "2027-01-02",
+    cat: "内核",
+    body: `设备：一加 13（PJZ110），ColorOS 16.0.10.501。
+内核：6.6.118-Starburst-v3，构建者 SeishunComplex。
+
+本版变更：
+· 新增 ADIOS IO 调度器、LZ4KD zram 压缩
+· 合入 CVE-2026-43499 rtmutex 补丁
+· 编译优化 -O2，清理 ccache 全量重编
+· 移除 MACVLAN、UFW 等未使用配置，USB 网卡改回模块
+· sysvipc kABI 槽位恢复 6/7/8，补丁增加验证，失败直接报错
+
+保留特性：Droidspaces 容器支持、better_net、BBR、WireGuard，LKM root + NoMount。
+
+历程：
+· 2026-12-28：旧 v2 未实机验证刷入，卡第一屏，删除全部 Release
+· 2027-01-01：手机救回，系统 16.0.10.501；最小版先行验证，Droidspaces 必需与推荐项全过
+· 同日二分定位：nftables 配置组破 kABI，开不了机，后续版本永久禁用
+· v1、v2 先后发布，NoMount 验证通过；仓库更名 KiritoCore，内核定名 Starburst
+· 2027-01-02：对比可用内核逐项排查，配置、BTF 结构体偏移、USER_NS、MACVLAN 组均排除；换底构建仍复现，剩余嫌疑为 LKM root 与自定义后缀
+· 按优化标准重构 workflow：加 ADIOS、LZ4KD、CVE 补丁与 -O2，砍未使用配置，干净 ccache，构建 v3
+
+已知问题：开机进入桌面后会重启一次，排查中，不影响日常使用。`
+  },
+  {
     title: "开张啦",
     date: "2026-12-29",
     cat: "小事",
